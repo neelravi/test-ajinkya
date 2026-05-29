@@ -1,0 +1,14 @@
+Place the face-recognition TFLite model here as:
+
+    mobilefacenet.tflite
+
+Requirements expected by lib/services/face_recognition_service.dart:
+  - Input : 1 x 112 x 112 x 3, float32, normalised to [-1, 1]
+  - Output: 1 x 192 float32 embedding (L2-normalised by the app)
+
+MobileFaceNet is the recommended model. If your model uses a different
+input/output size, update inputSize / embeddingSize in
+face_recognition_service.dart accordingly.
+
+Face DETECTION (bounding boxes) works without this model; only
+IDENTIFICATION requires it.
